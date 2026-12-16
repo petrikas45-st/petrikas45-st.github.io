@@ -2,139 +2,69 @@
 <html lang="lt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meistrų Skaičiuoklės – Statybų įrankiai ir skaičiavimai</title>
-
-<!-- AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1462567261580029"
-crossorigin="anonymous"></script>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meistrų skaičiuoklė</title>
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    color: #222;
-}
-
-/* HEADER */
-header {
-    background: #222;
-    padding: 15px 20px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    color: white;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
-}
-
-nav a {
-    color: white;
-    margin-right: 20px;
-    text-decoration: none;
-    font-size: 18px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: #ff7b00;
-    transform: translateY(-2px);
-}
-
-/* CONTAINER */
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 20px;
-}
-
-/* CARD */
-.card {
-    background: white;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-}
-
-/* BUTTON */
-.button {
-    display: inline-block;
-    padding: 12px 18px;
-    background: #ff7b00;
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
-    margin-top: 10px;
-    transition: 0.3s;
-}
-
-.button:hover {
-    background: #e56f00;
-    transform: scale(1.05);
-}
-
-/* FOOTER */
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #777;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;color:#222}
+header{background:#222;color:#fff;padding:24px;text-align:center}
+main{max-width:1000px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 3px 12px rgba(0,0,0,.12)}
+label{display:block;margin-top:14px;font-weight:bold}
+input{width:100%;box-sizing:border-box;padding:12px;margin-top:6px;border:1px solid #bbb;border-radius:8px;font-size:16px}
+button{margin-top:16px;padding:12px 20px;border:0;border-radius:8px;background:#ff7b00;color:#fff;font-size:16px;cursor:pointer}
+.result{margin-top:16px;font-size:18px;font-weight:bold}
+a{display:inline-block;margin:6px 8px 0 0;color:#d95f00}
+footer{text-align:center;padding:24px;color:#666}
 </style>
 </head>
-
 <body>
+<header><h1>Meistrų skaičiuoklė</h1><p>Dažai, gipsas, laminatas ir plytelės vienoje vietoje</p></header>
+<main>
+<section class="card"><h2>🎨 Dažai</h2>
+<label>Plotas, m²<input id="dazai-plotas" type="number" min="0" step="0.01" value="20"></label>
+<label>Vienas litras dengia, m²<input id="dazai-dengimas" type="number" min="0.1" step="0.1" value="10"></label>
+<label>Sluoksnių skaičius<input id="dazai-sluoksniai" type="number" min="1" step="1" value="2"></label>
+<button onclick="skaiciuotiDazus()">Skaičiuoti</button><div class="result" id="dazai-rez"></div></section>
 
-<header>
-    <!-- LOGOTIPAS -->
-    <svg width="180" height="40" viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg">
-      <rect x="0" y="10" width="60" height="60" rx="8" fill="#ff7b00"/>
-      <path d="M20 25 L40 25 L50 45 L10 45 Z" fill="white"/>
-      <text x="80" y="55" font-size="32" font-family="Arial" fill="#fff">Meistrų Skaičiuoklės</text>
-    </svg>
+<section class="card"><h2>📐 Gipsas</h2>
+<label>Plotas, m²<input id="gipsas-plotas" type="number" min="0" step="0.01" value="20"></label>
+<label>Vieno lapo plotas, m²<input id="gipsas-lapas" type="number" min="0.01" step="0.01" value="3"></label>
+<button onclick="skaiciuotiGipsa()">Skaičiuoti</button><div class="result" id="gipsas-rez"></div></section>
 
-    <nav>
-        <a href="/">Pagrindinis</a>
-        <a href="/meistru-skaiciuokle/">Skaičiuoklės</a>
-        <a href="#kontaktai">Kontaktai</a>
-    </nav>
-</header>
+<section class="card"><h2>🪵 Laminatas</h2>
+<label>Grindų plotas, m²<input id="laminatas-plotas" type="number" min="0" step="0.01" value="20"></label>
+<label>Vienoje pakuotėje, m²<input id="laminatas-pakuote" type="number" min="0.01" step="0.01" value="2.2"></label>
+<button onclick="skaiciuotiLaminata()">Skaičiuoti</button><div class="result" id="laminatas-rez"></div></section>
 
-<div class="container">
+<section class="card"><h2>🧱 Plytelės</h2>
+<label>Plotas, m²<input id="plyteles-plotas" type="number" min="0" step="0.01" value="20"></label>
+<label>Vienoje dėžėje, m²<input id="plyteles-deze" type="number" min="0.01" step="0.01" value="1.5"></label>
+<button onclick="skaiciuotiPlyteles()">Skaičiuoti</button><div class="result" id="plyteles-rez"></div></section>
 
-    <div class="card">
-        <h2>Reklama</h2>
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-1462567261580029"
-             data-ad-slot="1234567890"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
-
-    <div class="card">
-        <h2>Skaičiuoklės</h2>
-        <p>Greiti ir tikslūs statybų skaičiavimai.</p>
-        <a class="button" href="/meistru-skaiciuokle/">Atidaryti skaičiuokles</a>
-    </div>
-
-    <div class="card">
-        <h2>Apie projektą</h2>
-        <p>Šis projektas sukurtas meistrams, kurie nori dirbti greičiau, tiksliau ir patogiau.</p>
-    </div>
-
-</div>
-
-<footer>
-    © 2026 Meistrų Skaičiuoklės – Petras
-</footer>
-
+<section class="card"><h2>🔎 Prekės paieška</h2>
+<label>Ko ieškai?<input id="paieska" type="text" placeholder="Pvz.: laminatas, dažai, telefonas"></label>
+<div id="parduotuvės"></div></section>
+</main>
+<footer>© 2026 Meistrų skaičiuoklė – Petras</footer>
+<script>
+function skaicius(id){return parseFloat(document.getElementById(id).value.replace(',','.'));}
+function rodyti(id,tekstas){document.getElementById(id).textContent=tekstas;}
+function skaiciuotiDazus(){const p=skaicius('dazai-plotas'),d=skaicius('dazai-dengimas'),s=skaicius('dazai-sluoksniai');
+ rodyti('dazai-rez',p>0&&d>0&&s>0?'Reikia dažų: '+(p*s/d).toFixed(2)+' L':'Įvesk teisingus skaičius.');}
+function skaiciuotiGipsa(){const p=skaicius('gipsas-plotas'),l=skaicius('gipsas-lapas');
+ rodyti('gipsas-rez',p>0&&l>0?'Reikia GKP lapų: '+Math.ceil(p/l):'Įvesk teisingus skaičius.');}
+function skaiciuotiLaminata(){const p=skaicius('laminatas-plotas'),pak=skaicius('laminatas-pakuote');
+ rodyti('laminatas-rez',p>0&&pak>0?'Reikia laminato pakuočių: '+Math.ceil(p*1.1/pak)+' (su 10 % atsarga)':'Įvesk teisingus skaičius.');}
+function skaiciuotiPlyteles(){const p=skaicius('plyteles-plotas'),d=skaicius('plyteles-deze');
+ rodyti('plyteles-rez',p>0&&d>0?'Reikia plytelių dėžių: '+Math.ceil(p*1.1/d)+' (su 10 % atsarga)':'Įvesk teisingus skaičius.');}
+function atnaujintiPaieska(){const q=encodeURIComponent(document.getElementById('paieska').value.trim());
+ document.getElementById('parduotuvės').innerHTML=
+ '<a target="_blank" rel="noopener" href="https://www.senukai.lt/search?q='+q+'">Senukai</a>'+
+ '<a target="_blank" rel="noopener" href="https://www.ermitazas.lt/paieska?q='+q+'">Ermitažas</a>'+
+ '<a target="_blank" rel="noopener" href="https://www.varle.lt/paieska/?q='+q+'">Varle</a>'+
+ '<a target="_blank" rel="noopener" href="https://www.topocentras.lt/search?q='+q+'">Topo Centras</a>';}
+document.getElementById('paieska').addEventListener('input',atnaujintiPaieska);
+skaiciuotiDazus();skaiciuotiGipsa();skaiciuotiLaminata();skaiciuotiPlyteles();atnaujintiPaieska();
+</script>
 </body>
 </html>
